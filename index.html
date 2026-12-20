@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma Bibliotheque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Ma Bibliotheque</h1>
+      <div class="topbar-actions">
+        <button id="themeBtn" class="icon-btn" title="Changer de theme">Theme</button>
+        <button id="exportBtn" class="icon-btn">Exporter</button>
+        <label class="icon-btn import-label">
+          Importer
+          <input type="file" id="importInput" accept="application/json" hidden>
+        </label>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-label">Total</span>
+        <span class="stat-value" id="statTotal">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Lus</span>
+        <span class="stat-value" id="statRead">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">En cours</span>
+        <span class="stat-value" id="statReading">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pages lues</span>
+        <span class="stat-value" id="statPages">0</span>
+      </div>
+    </section>
+
+    <form id="bookForm" class="book-form" novalidate>
+      <input type="hidden" id="bookId">
+
+      <div class="row">
+        <div class="field">
+          <label for="title">Titre <span class="required">*</span></label>
+          <input type="text" id="title" maxlength="120" required>
+          <small class="error" id="titleError"></small>
+        </div>
+        <div class="field">
+          <label for="author">Auteur <span class="required">*</span></label>
+          <input type="text" id="author" maxlength="80" required>
+          <small class="error" id="authorError"></small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="genre">Genre</label>
+          <select id="genre">
+            <option value="roman">Roman</option>
+            <option value="science">Science</option>
+            <option value="histoire">Histoire</option>
+            <option value="bd">BD</option>
+            <option value="poesie">Poesie</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pages">Pages <span class="required">*</span></label>
+          <input type="number" id="pages" min="1" max="5000" required>
+          <small class="error" id="pagesError"></small>
+        </div>
+        <div class="field">
+          <label for="status">Statut</label>
+          <select id="status">
+            <option value="toRead">A lire</option>
+            <option value="reading">En cours</option>
+            <option value="read">Lu</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn" id="submitBtn">Ajouter</button>
+        <button type="button" class="secondary-btn" id="cancelBtn" hidden>Annuler</button>
+      </div>
+    </form>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" class="search-input" placeholder="Rechercher un titre ou un auteur...">
+      <select id="filterStatus" class="filter-select">
+        <option value="all">Tous les statuts</option>
+        <option value="toRead">A lire</option>
+        <option value="reading">En cours</option>
+        <option value="read">Lu</option>
+      </select>
+      <select id="filterGenre" class="filter-select">
+        <option value="all">Tous les genres</option>
+        <option value="roman">Roman</option>
+        <option value="science">Science</option>
+        <option value="histoire">Histoire</option>
+        <option value="bd">BD</option>
+        <option value="poesie">Poesie</option>
+        <option value="autre">Autre</option>
+      </select>
+      <select id="sortSelect" class="filter-select">
+        <option value="createdAt">Trier : Date d'ajout</option>
+        <option value="title">Trier : Titre</option>
+        <option value="author">Trier : Auteur</option>
+        <option value="pages">Trier : Pages</option>
+      </select>
+    </div>
+
+    <section class="chart-section">
+      <h2>Repartition par genre</h2>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <ul id="bookList" class="book-list"></ul>
+    <p id="emptyState" class="empty" hidden>Aucun livre</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
